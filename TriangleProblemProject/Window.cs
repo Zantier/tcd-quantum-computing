@@ -402,6 +402,11 @@ namespace Quantum.TriangleProblemProject
                 }
             }
 
+			foreach (AlgorithmResults result in algorithmResults) {
+				IAlgorithm algorithm = result.AlgorithmConstructor();
+				Console.WriteLine("{0}: max of {1} seconds", algorithm.Name, (double)result.MaxTime / Stopwatch.Frequency);
+			}
+
             foreach (var result in algorithmResults)
             {
                 myModel.Series.Add(new FunctionSeries((x =>
